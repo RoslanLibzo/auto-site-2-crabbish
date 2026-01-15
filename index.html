@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Crabbish — Manchester's First Louisiana Style - SEAFOOD Restaurant</title>
+  <meta name="description" content="Founded in 2024, it has been the talk of the town since April. Serving Fresh Seafood and the tastiest seafood boils known to man!" />
+  <meta property="og:title" content="Crabbish — Manchester's First Louisiana Style - SEAFOOD Restaurant" />
+  <meta property="og:description" content="Serving fresh seafood & the tastiest seafood boils in Manchester. Founded 2024." />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1551782450-a2132b4ba21d?auto=format&fit=crop&w=1200&q=60" />
+  <meta name="theme-color" content="#0b3b2e" />
+
+  <style>
+    :root{
+      --accent:#e85d2a; /* Cajun orange */
+      --dark:#0b3b2e;
+      --muted:#647074;
+      --bg:#fff;
+      --radius:12px;
+      --glass: rgba(255,255,255,0.85);
+      --max-width:1100px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:linear-gradient(180deg,#fbfbfb,#fff);
+      color:#0f2a23;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      font-size:16px;
+      padding-bottom:48px;
+    }
+    .container{max-width:var(--max-width);margin:0 auto;padding:20px;}
+    header.site-header{
+      position:sticky;top:0;z-index:40;
+      background:rgba(255,255,255,0.9);
+      backdrop-filter: blur(6px);
+      border-bottom:1px solid rgba(15,42,35,0.06);
+    }
+    .header-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:var(--max-width);margin:0 auto;padding:12px 18px;}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:700;}
+    .logo{
+      width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#c43b1b);
+      display:flex;align-items:center;justify-content:center;color:white;font-weight:800;font-size:20px;box-shadow:0 6px 18px rgba(232,93,42,0.18);
+    }
+    nav.main-nav{display:flex;gap:12px;align-items:center;}
+    nav.main-nav a{color:var(--dark);text-decoration:none;padding:8px 10px;border-radius:8px;font-weight:600;font-size:14px}
+    nav.main-nav a:hover{background:rgba(11,59,46,0.06)}
+    .actions{display:flex;gap:8px;align-items:center;}
+    .btn{
+      display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:10px;background:var(--accent);color:white;font-weight:700;text-decoration:none;border:none;cursor:pointer;
+      box-shadow:0 6px 18px rgba(200,60,20,0.12);
+      font-size:14px;
+    }
+    .btn.secondary{background:transparent;border:1px solid rgba(11,59,46,0.08);color:var(--dark);font-weight:700}
+    .mobile-toggle{display:none;background:transparent;border:0;padding:8px;border-radius:8px}
+    /* Hero */
+    .hero{
+      margin-top:14px;
+      border-radius:18px;
+      overflow:hidden;
+      position:relative;
+      background:linear-gradient(180deg,rgba(11,59,46,0.04),rgba(0,0,0,0.02));
+      box-shadow:0 10px 30px rgba(11,59,46,0.04);
+    }
+    .hero-grid{display:grid;grid-template-columns:1fr 320px;gap:0;align-items:stretch;}
+    .hero-left{
+      padding:28px 22px;
+      display:flex;flex-direction:column;justify-content:center;gap:18px;
+      background:
+        linear-gradient(180deg, rgba(11,59,46,0.02), rgba(11,59,46,0.02));
+    }
+    .kicker{display:inline-block;background:rgba(232,93,42,0.12);color:var(--accent);font-weight:800;padding:6px 10px;border-radius:999px;font-size:13px;letter-spacing:0.4px}
+    h1{margin:0;font-size:28px;line-height:1.05;color:var(--dark)}
+    p.lead{margin:0;color:var(--muted);font-size:15px}
+    .hero-ctas{display:flex;gap:10px;flex-wrap:wrap}
+    .stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+    .stat{background:#fff;padding:8px 12px;border-radius:10px;border:1px solid rgba(11,59,46,0.04);font-weight:700;font-size:13px;color:var(--dark)}
+    .hero-right{
+      position:relative;
+      min-height:220px;
+      background-image: url("https://images.unsplash.com/photo-1551782450-a2132b4ba21d?auto=format&fit=crop&w=1200&q=80");
+      background-size:cover;background-position:center;
+      display:flex;flex-direction:column;justify-content:flex-end;padding:14px;
+    }
+    .overlay-card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.7));
+      border-radius:12px;padding:12px;backdrop-filter: blur(6px);box-shadow:0 6px 26px rgba(11,59,46,0.06);
+    }
+    .small{font-size:13px;color:var(--muted);margin:0}
+    /* Sections */
+    section{padding:26px 18px;margin-top:18px}
+    .section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+    h2{margin:0;font-size:20px;color:var(--dark)}
+    .grid{display:grid;gap:12px}
+    .grid.cards{grid-template-columns:1fr}
+    .card{
+      background:white;border-radius:12px;padding:14px;border:1px solid rgba(11,59,46,0.04);
+      box-shadow:0 6px 20px rgba(11,59,46,0.03);
+    }
+    .card h3{margin:0 0 8px 0;font-size:16px}
+    .muted{color:var(--muted);font-size:14px}
+    /* About layout */
+    .about-grid{display:grid;gap:12px}
+    .about-media{border-radius:12px;overflow:hidden;height:160px;background-image:url("https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=80");background-size:cover;background-position:center}
+    /* Services cards */
+    .services{display:grid;grid-template-columns:1fr;gap:12px}
+    .service-item{display:flex;gap:12px;align-items:flex-start}
+    .service-thumb{width:92px;height:72px;border-radius:10px;background-size:cover;background-position:center;flex-shrink:0}
+    /* CTA */
+    .cta{
+      border-radius:14px;padding:18px;background:linear-gradient(90deg,#fff9f6,#fff),linear-gradient(90deg, rgba(232,93,42,0.06), rgba(11,59,46,0.02));
+      display:flex;flex-direction:column;gap:12px;align-items:flex-start;
+      border:1px solid rgba(232,93,42,0.06);
+    }
+    .cta-row{display:flex;gap:12px;flex-wrap:wrap}
+    /* Contact */
+    .contact-grid{display:grid;gap:12px}
+    .contact-card{display:flex;flex-direction:column;gap:8px}
+    .contact-list{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+    .pill{display:inline-flex;gap:8px;align-items:center;padding:8px 10px;border-radius:999px;background:rgba(11,59,46,0.04);font-weight:700;color:var(--dark)}
+    footer{margin-top:18px;padding:18px 0;color:var(--muted);border-top:1px solid rgba(11,59,46,0.04)}
+    .footer-inner{max-width:var(--max-width);margin:0 auto;padding:0 18px;display:flex;flex-direction:column;gap:10px}
+    .meta{font-size:13px}
+    /* Responsive */
+    @media(min-width:880px){
+      .hero-grid{grid-template-columns:1fr 420px}
+      .grid.cards{grid-template-columns:repeat(3,1fr)}
+      .services{grid-template-columns:repeat(2,1fr)}
+      .about-grid{grid-template-columns:1fr 360px}
+    }
+    @media(max-width:720px){
+      nav.main-nav{display:none}
+      .mobile-toggle{display:inline-flex}
+      .hero-left{padding:20px}
+      .hero-right{min-height:200px}
+      .hero-grid{grid-template-columns:1fr}
+    }
+    /* small helpers */
+    .muted-2{color:#7b8b87;font-size:13px}
+    a.link{color:var(--accent);text-decoration:none;font-weight:700}
+    .hidden{display:none}
+  </style>
+</head>
+<body>
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <div class="brand" aria-label="Crabbish brand">
+        <div class="logo" aria-hidden="true">C</div>
+        <div>
+          <div style="font-size:15px">Crabbish</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px">Manchester's First Louisiana Style Seafood</div>
+        </div>
+      </div>
+
+      <nav class="main-nav" role="navigation" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a href="#book" class="link">Book Table</a>
+      </nav>
+
+      <div class="actions">
+        <button class="mobile-toggle" id="menuBtn" aria-label="Toggle menu">☰</button>
+        <a href="#order" class="btn">Order Online</a>
+        <a href="#book" class="btn secondary">Book Table</a>
+      </div>
+    </div>
+
+    <!-- mobile menu -->
+    <div id="mobileMenu" class="container hidden" style="padding-bottom:12px;">
+      <nav style="display:flex;flex-direction:column;gap:8px;padding:6px 2px">
+        <a href="#home">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a href="#book" class="link">Book Table</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home">
+    <div class="container">
+      <section class="hero" aria-label="Crabbish hero">
+        <div class="hero-grid" role="region">
+          <div class="hero-left">
+            <span class="kicker">New in Manchester</span>
+            <h1>Manchester's First Louisiana Style - SEAFOOD Restaurant</h1>
+            <p class="lead">Dive into a seafood adventure with a splash of fun and flavour. Fresh seafood, authentic Cajun spice and the tastiest seafood boils known to man — founded 2024.</p>
+
+            <div class="hero-ctas">
+              <a href="#order" class="btn">Order Online</a>
+              <a href="#book" class="btn secondary">Book a Table</a>
+            </div>
+
+            <div class="stats" aria-hidden="true">
+              <div class="stat">Fresh seafood daily</div>
+              <div class="stat">1000+ happy customers</div>
+              <div class="stat">100% Halal</div>
+            </div>
+
+            <div style="margin-top:8px" class="muted-2">Open: Tue–Thu 4:00 PM–9:30 PM · Fri–Sun 12:00 PM–10:00 PM · Closed Mondays</div>
+          </div>
+
+          <div class="hero-right" role="img" aria-label="Seafood boil image">
+            <div class="overlay-card" style="width:100%">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <div>
+                  <div style="font-weight:800">Crabbish</div>
+                  <div class="small">187 Chapel Street, Salford, M3 5EQ</div>
+                </div>
+                <div style="text-align:right">
+                  <div class="small muted">Phone</div>
+                  <div style="font-weight:800">+44 7700 900 123</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About -->
+      <section id="about" aria-labelledby="about-heading">
+        <div class="section-head">
+          <h2 id="about-heading">Meet Crabbish</h2>
+          <div class="muted">Founded &amp; opened 2024 — Louisiana-style seafood boils in Manchester</div>
+        </div>
+
+        <div class="about-grid grid">
+          <div class="card">
+            <p class="muted">Welcome to Crabbish, Manchester’s first dedicated Louisiana-style seafood boil restaurant. We serve fresh shellfish and fish tossed in our signature Cajun sauces, prepared to order and best enjoyed with friends. Our kitchen is 100% Halal and we offer vegetarian-friendly sides and pescatarian options.</p>
+
+            <h3 style="margin-top:12px">What to expect</h3>
+            <ul style="margin:8px 0 0 18px;color:var(--muted);line-height:1.6">
+              <li>Hand-picked fresh seafood and quality sides</li>
+              <li>Create-your-own bag or choose a signature boil</li>
+              <li>Takeout & delivery available</li>
+              <li>Franchise opportunities — email info@crabbish.co.uk</li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="about-media" role="img" aria-label="Seafood platter image"></div>
+            <div style="display:flex;gap:8px;margin-top:10px">
+              <div class="card" style="flex:1;padding:12px">
+                <div style="font-weight:800">Halal</div>
+                <div class="muted" style="margin-top:6px">All dishes prepared 100% Halal.</div>
+              </div>
+              <div class="card" style="flex:1;padding:12px">
+                <div style="font-weight:800">Customisable</div>
+                <div class="muted" style="margin-top:6px">Create your own bag or pick a signature mix — spices and heat to taste.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Services -->
+      <section id="menu" aria-labelledby="services-heading">
+        <div class="section-head">
+          <h2 id="services-heading">Services & Menu Highlights</h2>
+          <div class="muted">Fresh seafood, sides & flexible options</div>
+        </div>
+
+        <div class="services">
+          <div class="card service-item">
+            <div class="service-thumb" style="background-image:url('https://images.unsplash.com/photo-1562967916-eb82221dfb36?auto=format&fit=crop&w=800&q=60')"></div>
+            <div>
+              <h3>Seafood Boils</h3>
+              <div class="muted">Signature bags with crab, prawns, mussels, corn, potato and eggs tossed in our Cajun sauces. Pick your spice level.</div>
+            </div>
+          </div>
+
+          <div class="card service-item">
+            <div class="service-thumb" style="background-image:url('https://images.unsplash.com/photo-1547592166-8b40b23b1d6d?auto=format&fit=crop&w=800&q=60')"></div>
+            <div>
+              <h3>Sides & Add-ons</h3>
+              <div class="muted">Potato, corn on the cob, fries, onion rings, rice, bread — many vegetarian & pescatarian-friendly options.</div>
+            </div>
+          </div>
+
+          <div class="card service-item">
+            <div class="service-thumb" style="background-image:url('https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=800&q=60')"></div>
+            <div>
+              <h3>Takeout & Delivery</h3>
+              <div class="muted">Order at the restaurant for quick takeout (5–10 mins). Delivery available — order online or use partners.</div>
+            </div>
+          </div>
+
+          <div class="card service-item">
+            <div class="service-thumb" style="background-image:url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=60')"></div>
+            <div>
+              <h3>Franchising</h3>
+              <div class="muted">Interested in bringing Crabbish to other towns? Email info@crabbish.co.uk to learn about opportunities.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section id="book" aria-labelledby="cta-heading">
+        <div class="section-head">
+          <h2 id="cta-heading">Ready to Dive In?</h2>
+          <div class="muted">Book a table or order a seafood boil to go.</div>
+        </div>
+
+        <div class="cta">
+          <div style="display:flex;justify-content:space-between;align-items:center;width:100%;gap:12px;flex-wrap:wrap">
+            <div>
+              <div style="font-weight:800;font-size:18px">Reserve your spot or place an order</div>
+              <div class="muted" style="margin-top:6px">Walk-ins welcome. For takeout, come to the restaurant to place your order.</div>
+            </div>
+            <div style="display:flex;gap:8px">
+              <a href="#order" class="btn">Order Online</a>
+              <a href="#contact" class="btn secondary">Contact & Book</a>
+            </div>
+          </div>
+
+          <div class="muted" style="font-size:14px">Opening times: Tue–Thu 4:00 PM–9:30 PM · Fri–Sun 12:00 PM–10:00 PM · Closed Mondays</div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact" aria-labelledby="contact-heading">
+        <div class="section-head">
+          <h2 id="contact-heading">Contact & Location</h2>
+          <div class="muted">We're located in Salford — get in touch or drop by.</div>
+        </div>
+
+        <div class="contact-grid grid">
+          <div class="card contact-card">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div>
+                <div style="font-weight:800">Crabbish</div>
+                <div class="muted">187 Chapel Street, Salford, M3 5EQ, Manchester</div>
+              </div>
+              <div style="text-align:right">
+                <div class="muted">Registered office</div>
+                <div class="muted" style="font-size:13px">CRABBISH LIMITED. Company number 15482537</div>
+              </div>
+            </div>
+
+            <ul class="contact-list" style="margin-top:10px">
+              <li><span class="pill">📞</span> <a href="tel:+447700900123" class="link">+44 7700 900 123</a></li>
+              <li><span class="pill">✉️</span> <a href="mailto:hello@crabbish.co.uk" class="link">hello@crabbish.co.uk</a></li>
+              <li><span class="pill">⏰</span> Tue–Thu 4:00 PM–9:30 PM · Fri–Sun 12:00 PM–10:00 PM · Closed Mon</li>
+              <li><span class="pill">🚗</span> Nearby car park opposite the restaurant; additional nearby paid parking available.</li>
+              <li><span class="pill">📦</span> Takeout & delivery available. For takeout, please place orders in person at the restaurant.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Quick questions</h3>
+            <div class="muted" style="margin-top:8px">
+              Do you offer vegetarian options?<br>
+              Our menu focuses on seafood; many sides are vegetarian/pescatarian friendly (potato, corn, fries, onion rings, rice, bread).
+            </div>
+
+            <div class="muted" style="margin-top:12px">
+              Is your food Halal?<br>
+              Yes — all of our food is prepared 100% Halal.
+            </div>
+
+            <div style="margin-top:12px">
+              <a href="mailto:info@crabbish.co.uk" class="link">Enquiries about franchising &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div>
+          <div style="font-weight:800">Crabbish</div>
+          <div class="meta">187 Chapel Street, Salford, M3 5EQ, Manchester</div>
+        </div>
+        <div style="text-align:right">
+          <div class="meta">Phone: <a href="tel:+447700900123" class="link">+44 7700 900 123</a></div>
+          <div class="meta">Email: <a href="mailto:hello@crabbish.co.uk" class="link">hello@crabbish.co.uk</a></div>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:10px">
+        <div class="muted">© 2025 CRABBISH LIMITED. All rights reserved.</div>
+        <div class="muted">Open hours: Tue–Thu 4:00 PM–9:30 PM · Fri–Sun 12:00 PM–10:00 PM</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    (function(){
+      var btn = document.getElementById('menuBtn');
+      var menu = document.getElementById('mobileMenu');
+      btn && btn.addEventListener('click', function(){
+        if(menu.classList.contains('hidden')){
+          menu.classList.remove('hidden');
+        } else {
+          menu.classList.add('hidden');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
